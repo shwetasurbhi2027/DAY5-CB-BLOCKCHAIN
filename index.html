@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CertiChain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Day 5 Blockchain Week</p>
+      <h1>CertiChain</h1>
+      <p class="subtitle">
+        A simple dApp to hash certificate files locally and store only proof hashes on the Sepolia testnet.
+      </p>
+      <div class="hero-tags">
+        <span>SHA-256 Proof Hashing</span>
+        <span>Authorized Issuers</span>
+        <span>On-Chain Verification</span>
+      </div>
+      <button id="connectWalletBtn" class="primary-btn">Connect MetaMask</button>
+      <p id="walletStatus" class="status-text">Wallet not connected</p>
+    </section>
+
+    <section class="grid summary-grid">
+      <div class="card summary-card">
+        <h2>Why Blockchain?</h2>
+        <p>CertiChain uses blockchain as a tamper-proof proof layer so certificate authenticity can be checked transparently.</p>
+      </div>
+      <div class="card summary-card">
+        <h2>What Improved Today?</h2>
+        <p>The project flow is now stronger: local hash generation, clearer proof-based storage, and an upgraded contract design with issuer control.</p>
+      </div>
+      <div class="card summary-card">
+        <h2>Who Can Use It?</h2>
+        <p>Colleges, event organizers, societies, and recruiters can use CertiChain to issue and verify trusted certificates.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Session Insights Applied</h2>
+      <div class="insight-list">
+        <div class="insight-item">
+          <h3>Only proof goes on-chain</h3>
+          <p>Certificates stay off-chain. The app stores only a SHA-256 hash so data stays lighter, cheaper, and privacy-friendly.</p>
+        </div>
+        <div class="insight-item">
+          <h3>Write vs read actions are different</h3>
+          <p>Adding a certificate needs a wallet transaction, while verification is a transparent read that simply checks blockchain state.</p>
+        </div>
+        <div class="insight-item">
+          <h3>Blockchain use-case is clear</h3>
+          <p>CertiChain uses Ethereum for tamper-proof proof-of-authenticity, not as a place to upload full certificate files.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Improved Project Flow</h2>
+      <ol>
+        <li>User uploads a certificate file and the browser generates a SHA-256 hash locally.</li>
+        <li>User clicks <strong>Add Certificate</strong> and approves the wallet transaction.</li>
+        <li>The contract runs <code>addCertificate()</code> and stores only the hash on-chain.</li>
+        <li>Anyone can upload the same file or paste the same hash to verify authenticity.</li>
+        <li>The contract runs <code>verifyCertificate()</code> and returns validity, issuer, and timestamp.</li>
+      </ol>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Generate Hash</h2>
+        <label for="certificateFileInput">Certificate File</label>
+        <input id="certificateFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
+        <button id="generateHashBtn" class="secondary-btn">Generate SHA-256 Hash</button>
+        <p id="hashStatus" class="status-text">No file selected</p>
+        <div class="result-box hash-box">
+          <p><strong>Generated Hash:</strong></p>
+          <p id="generatedHashValue">Hash will appear here.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Add Certificate</h2>
+        <label for="addHashInput">Certificate Hash</label>
+        <input id="addHashInput" type="text" placeholder="Paste or generate certificate hash" />
+        <button id="addCertificateBtn" class="primary-btn">Add Certificate</button>
+        <p id="addStatus" class="status-text">No transaction yet</p>
+      </div>
+
+      <div class="card">
+        <h2>Verify Certificate</h2>
+        <label for="verifyHashInput">Certificate Hash</label>
+        <input id="verifyHashInput" type="text" placeholder="Paste or generate certificate hash" />
+        <button id="verifyCertificateBtn" class="primary-btn">Verify Certificate</button>
+        <div id="verifyResult" class="result-box">
+          <p>Result will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
